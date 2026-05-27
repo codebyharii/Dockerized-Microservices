@@ -1,0 +1,20 @@
+global:
+  activeProfile: prod
+
+services:
+  - name: user-service
+    replicas: 3
+    hpa:
+      enabled: true
+      minReplicas: 3
+      maxReplicas: 15
+  - name: product-service
+    replicas: 3
+    hpa:
+      enabled: true
+      minReplicas: 3
+      maxReplicas: 15
+  - name: order-service
+    replicas: 3
+  - name: notification-service
+    replicas: 2

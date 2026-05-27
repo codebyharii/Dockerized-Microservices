@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # Enable local development override flags, mapping logs if needed
+  postgres:
+    ports:
+      - "5432:5432"
+
+  redis:
+    ports:
+      - "6379:6379"
+
+  user-service:
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  product-service:
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  order-service:
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  notification-service:
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

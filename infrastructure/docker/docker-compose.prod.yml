@@ -1,0 +1,81 @@
+version: '3.8'
+
+services:
+  postgres:
+    ports: [] # Do not expose DB port publicly in production
+    restart: always
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+
+  redis:
+    ports: [] # Do not expose Redis cache port publicly in production
+    restart: always
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+
+  user-service:
+    image: ${REGISTRY:-ghcr.io}/${IMAGE_NAME:-com.pipeline}/user-service:${IMAGE_TAG:-latest}
+    ports: [] # Rely on API Gateway for routing in production
+    restart: always
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+    deploy:
+      replicas: 2
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+
+  product-service:
+    image: ${REGISTRY:-ghcr.io}/${IMAGE_NAME:-com.pipeline}/product-service:${IMAGE_TAG:-latest}
+    ports: []
+    restart: always
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+    deploy:
+      replicas: 2
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+
+  order-service:
+    image: ${REGISTRY:-ghcr.io}/${IMAGE_NAME:-com.pipeline}/order-service:${IMAGE_TAG:-latest}
+    ports: []
+    restart: always
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+    deploy:
+      replicas: 2
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+
+  notification-service:
+    image: ${REGISTRY:-ghcr.io}/${IMAGE_NAME:-com.pipeline}/notification-service:${IMAGE_TAG:-latest}
+    ports: []
+    restart: always
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+
+  nginx-gateway:
+    image: ${REGISTRY:-ghcr.io}/${IMAGE_NAME:-com.pipeline}/api-gateway:${IMAGE_TAG:-latest}
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 128M

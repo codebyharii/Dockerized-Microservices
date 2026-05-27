@@ -1,0 +1,16 @@
+global:
+  activeProfile: dev
+
+services:
+  - name: user-service
+    replicas: 1
+    hpa:
+      enabled: false
+  - name: product-service
+    replicas: 1
+    hpa:
+      enabled: false
+  - name: order-service
+    replicas: 1
+  - name: notification-service
+    replicas: 1

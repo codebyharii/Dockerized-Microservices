@@ -1,0 +1,71 @@
+global:
+  activeProfile: prod
+  dbHost: postgres
+  dbPort: 5432
+  postgresDb: microservices_db
+  redisHost: redis
+  redisPort: 6379
+  jwtExpirationMs: 86400000
+
+services:
+  - name: user-service
+    port: 8081
+    replicas: 2
+    image: user-service
+    tag: latest
+    cpuRequest: 200m
+    memoryRequest: 384Mi
+    cpuLimit: 500m
+    memoryLimit: 512Mi
+    hpa:
+      enabled: true
+      minReplicas: 2
+      maxReplicas: 10
+      targetCPU: 70
+    hasDb: true
+    hasRedis: true
+
+  - name: product-service
+    port: 8082
+    replicas: 2
+    image: product-service
+    tag: latest
+    cpuRequest: 200m
+    memoryRequest: 384Mi
+    cpuLimit: 500m
+    memoryLimit: 512Mi
+    hpa:
+      enabled: true
+      minReplicas: 2
+      maxReplicas: 10
+      targetCPU: 70
+    hasDb: true
+    hasRedis: true
+
+  - name: order-service
+    port: 8083
+    replicas: 2
+    image: order-service
+    tag: latest
+    cpuRequest: 200m
+    memoryRequest: 384Mi
+    cpuLimit: 500m
+    memoryLimit: 512Mi
+    hpa:
+      enabled: false
+    hasDb: true
+    hasRedis: false
+
+  - name: notification-service
+    port: 8084
+    replicas: 1
+    image: notification-service
+    tag: latest
+    cpuRequest: 100m
+    memoryRequest: 256Mi
+    cpuLimit: 300m
+    memoryLimit: 384Mi
+    hpa:
+      enabled: false
+    hasDb: false
+    hasRedis: false

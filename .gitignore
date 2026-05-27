@@ -1,0 +1,23 @@
+# Maven target directories
+**/target/
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+
+# Local environments
+.env
+
+# Docker data storage
+postgres_data/
+grafana_data/
+
+# OS-specific files
+.DS_Store
+Thumbs.db

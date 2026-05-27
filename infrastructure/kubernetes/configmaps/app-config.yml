@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: microservices
+data:
+  SPRING_PROFILES_ACTIVE: "prod"
+  DB_HOST: "postgres"
+  DB_PORT: "5432"
+  POSTGRES_DB: "microservices_db"
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
+  USER_SERVICE_URL: "http://user-service:8081"
+  PRODUCT_SERVICE_URL: "http://product-service:8082"
+  NOTIFICATION_SERVICE_URL: "http://notification-service:8084"
