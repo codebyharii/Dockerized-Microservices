@@ -33,6 +33,10 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v4
 
+    - name: Downcase IMAGE_NAME
+      run: |
+        echo "IMAGE_NAME=$(echo "${{ github.repository }}" | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
+
     - name: Set up QEMU
       uses: actions/setup-qemu-action@v3
 
